@@ -1,0 +1,379 @@
+
+.technician-workspace {
+    min-height: 100vh;
+    background: #F6F7F2;
+    color: #293A30;
+}
+
+.tech-header {
+    min-height: 76px;
+    padding: 14px 5%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E9E1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tech-brand,
+.tech-header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tech-brand-mark {
+    width: 42px;
+    height: 42px;
+    background: #42664F;
+    color: white;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.tech-brand strong,
+.tech-user-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.tech-brand small,
+.tech-user-info small {
+    display: block;
+    color: #788477;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.tech-user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #DCE8D9;
+    color: #42664F;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.tech-header-user button,
+.tech-refresh {
+    border: 1px solid #E5E9E1;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    color: #42664F;
+    font-weight: 600;
+}
+
+.tech-main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 38px 5%;
+}
+
+.tech-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tech-welcome > div > span,
+.tech-visit-summary span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #42664F;
+}
+
+.tech-welcome h1 {
+    font-size: 29px;
+    margin: 12px 0 8px;
+}
+
+.tech-welcome p,
+.tech-welcome small {
+    color: #788477;
+}
+
+.tech-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.tech-metric-card,
+.tech-panel {
+    background: white;
+    border: 1px solid #E5E9E1;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.tech-metric-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.tech-metric-icon.blue {
+    background: #EAF0FF;
+    color: #315EDB;
+}
+
+.tech-metric-icon.orange {
+    background: #FFF3DF;
+    color: #B7791F;
+}
+
+.tech-metric-icon.green {
+    background: #E6F5EA;
+    color: #258451;
+}
+
+.tech-metric-icon.purple {
+    background: #F1EBFF;
+    color: #7950C7;
+}
+
+.tech-metric-card p {
+    font-size: 13px;
+    color: #788477;
+    margin: 16px 0 5px;
+}
+
+.tech-metric-card h2 {
+    font-size: 29px;
+    margin: 0;
+}
+
+.tech-visit-summary {
+    background: #42664F;
+    color: white;
+    padding: 24px 28px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.tech-visit-summary span {
+    color: #DCE8D9;
+}
+
+.tech-visit-summary h2 {
+    font-size: 32px;
+    margin: 10px 0 3px;
+}
+
+.tech-visit-summary p {
+    font-size: 13px;
+    color: #E0EADF;
+    margin: 0;
+}
+
+.tech-visit-icon {
+    font-size: 42px;
+    opacity: 0.8;
+}
+
+.tech-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.tech-panel-heading {
+    margin-bottom: 20px;
+}
+
+.tech-panel-heading h3 {
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.tech-panel-heading p {
+    font-size: 12px;
+    color: #788477;
+    margin: 0;
+}
+
+.tech-job-card {
+    padding: 15px 0;
+    border-top: 1px solid #EEF0EA;
+}
+
+.tech-job-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.tech-job-top strong {
+    font-size: 12px;
+    color: #42664F;
+}
+
+.tech-job-card h4 {
+    margin: 10px 0 5px;
+    font-size: 14px;
+}
+
+.tech-job-card p,
+.tech-job-card small {
+    color: #788477;
+    font-size: 12px;
+}
+
+.tech-job-card p {
+    margin: 0 0 6px;
+}
+
+.tech-status {
+    font-size: 10px;
+    text-transform: capitalize;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #F0F2EA;
+    color: #42664F;
+}
+
+.tech-status.delivered,
+.tech-status.ready-for-delivery {
+    background: #E6F5EA;
+    color: #258451;
+}
+
+.tech-status.cancelled {
+    background: #FDECEC;
+    color: #C04444;
+}
+
+.tech-status.in-repair,
+.tech-status.quality-check {
+    background: #EAF0FF;
+    color: #315EDB;
+}
+
+.tech-empty,
+.tech-loading {
+    padding: 25px 10px;
+    text-align: center;
+    color: #788477;
+    font-size: 13px;
+}
+
+.tech-error {
+    background: #FDECEC;
+    color: #B42318;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tech-error button {
+    cursor: pointer;
+}
+
+.tech-footer {
+    padding: 25px 0;
+    text-align: center;
+    font-size: 12px;
+    color: #788477;
+}
+
+@media (max-width: 900px) {
+    .tech-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tech-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .tech-main {
+        padding: 25px 16px;
+    }
+
+    .tech-header {
+        padding: 12px 16px;
+    }
+
+    .tech-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tech-welcome h1 {
+        font-size: 23px;
+    }
+
+    .tech-header-user {
+        gap: 7px;
+    }
+
+    .tech-user-info {
+        display: none;
+    }
+
+    .tech-metric-card {
+        padding: 15px;
+    }
+
+    .tech-visit-summary {
+        padding: 20px;
+    }
+}
+
+.tech-welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tech-jobs-navigation {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.tech-welcome-actions .tech-refresh,
+.tech-jobs-navigation .tech-refresh {
+    cursor: pointer;
+}
+
+.tech-welcome-actions .tech-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .tech-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .tech-welcome-actions {
+        width: 100%;
+    }
+}

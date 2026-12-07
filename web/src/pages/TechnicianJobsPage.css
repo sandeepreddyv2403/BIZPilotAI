@@ -1,0 +1,597 @@
+
+.technician-jobs {
+    color: #293A30;
+    width: 100%;
+}
+
+.tj-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.tj-heading span,
+.tj-modal-header span {
+    color: #42664F;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.tj-heading h1 {
+    margin: 9px 0;
+    font-size: 27px;
+}
+
+.tj-heading p {
+    color: #788477;
+    font-size: 13px;
+    margin: 0;
+}
+
+.tj-refresh,
+.tj-card-bottom button,
+.tj-pagination button,
+.tj-save,
+.tj-cancel {
+    border: 1px solid #E5E9E1;
+    border-radius: 9px;
+    background: #FFFFFF;
+    padding: 10px 15px;
+    color: #42664F;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tj-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.tj-toolbar input,
+.tj-toolbar select,
+.tj-field input,
+.tj-field textarea,
+.tj-field select {
+    width: 100%;
+    border: 1px solid #E5E9E1;
+    background: #FFFFFF;
+    border-radius: 9px;
+    padding: 12px 13px;
+    color: #293A30;
+    font: inherit;
+    outline: none;
+}
+
+.tj-toolbar input:focus,
+.tj-toolbar select:focus,
+.tj-field textarea:focus,
+.tj-field select:focus {
+    border-color: #42664F;
+    box-shadow: 0 0 0 3px rgba(66, 102, 79, 0.09);
+}
+
+.tj-results-count {
+    color: #788477;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.tj-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tj-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E9E1;
+    border-radius: 14px;
+    padding: 19px;
+    min-width: 0;
+}
+
+.tj-card-top,
+.tj-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.tj-card-top > strong {
+    color: #42664F;
+    font-size: 12px;
+}
+
+.tj-status {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #F0F2EA;
+    color: #42664F;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.tj-status.in_repair,
+.tj-status.quality_check {
+    background: #EAF0FF;
+    color: #315EDB;
+}
+
+.tj-status.ready_for_delivery,
+.tj-status.delivered {
+    background: #E6F5EA;
+    color: #258451;
+}
+
+.tj-status.cancelled {
+    background: #FDECEC;
+    color: #B42318;
+}
+
+.tj-card h3 {
+    font-size: 17px;
+    margin: 17px 0 5px;
+}
+
+.tj-device {
+    font-size: 12px;
+    color: #788477;
+    margin: 0 0 18px;
+}
+
+.tj-card-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid #EEF0EA;
+    border-bottom: 1px solid #EEF0EA;
+}
+
+.tj-card-info small,
+.tj-detail-grid small,
+.tj-description small {
+    display: block;
+    color: #788477;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.tj-card-info strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.tj-priority {
+    text-transform: capitalize;
+}
+
+.tj-priority.urgent,
+.tj-priority.high {
+    color: #B42318;
+}
+
+.tj-card-bottom {
+    margin-top: 15px;
+}
+
+.tj-card-bottom small {
+    color: #788477;
+    font-size: 10px;
+}
+
+.tj-card-bottom button {
+    padding: 8px 11px;
+    font-size: 11px;
+}
+
+.tj-empty {
+    padding: 55px 20px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #E5E9E1;
+    border-radius: 14px;
+    color: #788477;
+}
+
+.tj-empty h3 {
+    color: #293A30;
+}
+
+.tj-empty-icon {
+    font-size: 30px;
+    color: #42664F;
+}
+
+.tj-error {
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: #FDECEC;
+    color: #B42318;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tj-error button,
+.tj-close {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.tj-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+    font-size: 12px;
+    color: #788477;
+}
+
+.tj-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tj-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(24, 38, 29, 0.48);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.tj-modal {
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FDFEFB;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.tj-loading-modal {
+    width: auto;
+    min-width: 260px;
+    text-align: center;
+}
+
+.tj-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #E5E9E1;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.tj-modal-header h2 {
+    margin: 7px 0 0;
+}
+
+.tj-close {
+    color: #788477;
+}
+
+.tj-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    padding-bottom: 20px;
+}
+
+.tj-detail-grid strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.tj-description {
+    background: #F5F7F1;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.tj-description p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.tj-field {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 16px 0;
+}
+
+.tj-field textarea,
+.tj-field select {
+    display: block;
+    margin-top: 8px;
+    resize: vertical;
+}
+
+.tj-field textarea {
+    line-height: 1.5;
+}
+
+.tj-status-update {
+    border-top: 1px solid #E5E9E1;
+    padding-top: 5px;
+}
+
+.tj-history {
+    border-top: 1px solid #E5E9E1;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.tj-history h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.tj-history > p {
+    color: #788477;
+    font-size: 12px;
+}
+
+.tj-history-item {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 17px;
+}
+
+.tj-history-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: 0 0 9px;
+    background: #42664F;
+    margin-top: 4px;
+}
+
+.tj-history-item strong {
+    display: block;
+    font-size: 12px;
+}
+
+.tj-history-item small {
+    display: block;
+    font-size: 10px;
+    color: #788477;
+    margin-top: 4px;
+}
+
+.tj-history-item p {
+    font-size: 12px;
+    margin: 7px 0 0;
+    color: #58685C;
+}
+
+.tj-success {
+    padding: 11px;
+    border-radius: 8px;
+    background: #E6F5EA;
+    color: #258451;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.tj-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #E5E9E1;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.tj-save {
+    background: #42664F;
+    color: white;
+    border-color: #42664F;
+}
+
+.tj-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+    .tj-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .tj-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tj-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .tj-card-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tj-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tj-modal {
+        padding: 18px;
+    }
+
+    .tj-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+.tj-location-card {
+    background: #F0F4EC;
+    border: 1px solid #DCE8D9;
+    border-radius: 13px;
+    padding: 19px;
+    margin: 20px 0;
+}
+
+.tj-location-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tj-location-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DCE8D9;
+    color: #42664F;
+    border-radius: 11px;
+    font-size: 24px;
+}
+
+.tj-location-heading h3 {
+    font-size: 15px;
+    margin: 0 0 5px;
+    color: #293A30;
+}
+
+.tj-location-heading p {
+    font-size: 11px;
+    margin: 0;
+    color: #788477;
+}
+
+.tj-location-address {
+    background: #FFFFFF;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.tj-location-address span,
+.tj-location-schedule span {
+    display: block;
+    color: #788477;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.tj-location-address p {
+    color: #293A30;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tj-location-coordinates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tj-location-coordinates > div {
+    background: #FFFFFF;
+    padding: 12px;
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.tj-location-coordinates small {
+    display: block;
+    font-size: 10px;
+    color: #788477;
+    margin-bottom: 6px;
+}
+
+.tj-location-coordinates strong {
+    font-size: 12px;
+    color: #293A30;
+    overflow-wrap: anywhere;
+}
+
+.tj-location-schedule {
+    background: #FFFFFF;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.tj-location-schedule strong {
+    font-size: 12px;
+    color: #293A30;
+}
+
+.tj-navigation-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #42664F;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tj-navigation-button:hover {
+    background: #355640;
+}
+
+.tj-navigation-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tj-location-warning {
+    color: #8A6425;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 560px) {
+    .tj-location-card {
+        padding: 14px;
+    }
+
+    .tj-location-coordinates {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,54 @@
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Expo
+.expo/
+dist/
+
+# Web build
+web/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Separate mobile repository
+/mobile/
+
+# Keep documentation out of this initial push
+/docs/
+
+# Local backup archives
+*.zip
+
+# Python virtual environments anywhere
+**/.venv/
+**/venv/
+
+# Environment files anywhere
+**/.env
+**/.env.*
+!**/.env.example
+
+# Node dependencies anywhere
+**/node_modules/
