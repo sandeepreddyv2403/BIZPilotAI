@@ -6,7 +6,7 @@ from datetime import datetime, timezone, timedelta
 from decimal import Decimal, InvalidOperation
 
 from sqlalchemy import or_
-
+from app.services.automation.event_publisher import publish_automation_event
 from app.extensions import db
 from app.models import (
     ServiceJob,
@@ -38,6 +38,37 @@ JOB_PRIORITIES = {"low", "normal", "high", "urgent"}
 
 DEFAULT_SLA_MINUTES = {"low": 4320, "normal": 2880, "high": 1440, "urgent": 240}
 
+def _build_service_job_event_payload(job):
+    customer = job.customer
+    technician = job.technician
+
+    return {
+        "job": {
+            "id": str(job.id),
+            "job_number": job.job_number,
+            "status": job.status,
+            "priority": job.priority,
+            "visit_status": job.visit_status,
+            "device_type": job.device_type,
+            "brand": job.brand or "",
+            "model": job.model or "",
+            "assigned_technician_id": (
+                str(job.assigned_technician_id)
+                if job.assigned_technician_id
+                else None
+            ),
+        },
+        "customer": {
+            "id": str(customer.id),
+            "name": customer.customer_name,
+            "email": customer.email,
+            "phone": customer.phone,
+        } if customer else {},
+        "technician": {
+            "id": str(technician.id),
+            "name": technician.full_name,
+        } if technician else {},
+    }
 
 def get_sla_target_minutes(business_id, priority):
     policy = ServiceJobSLAPolicy.query.filter_by(
@@ -695,6 +726,15 @@ def create_service_job(data, business, user):
     )
 
     db.session.add(history)
+
+    publish_automation_event(
+        business_id=business.id,
+        event_type="service_job.created",
+        payload=_build_service_job_event_payload(job),
+        aggregate_type="service_job",
+        aggregate_id=job.id,
+    )
+
     db.session.commit()
 
     return job
@@ -830,6 +870,7 @@ def update_service_job(
     user,
     role,
 ):
+    previous_assigned_technician_id = job.assigned_technician_id
 
     manager_fields = {
         "customer_id",
@@ -1098,6 +1139,33 @@ def update_service_job(
             incoming_values=data.get("custom_field_values", {}),
         )
 
+    if (
+        "assigned_technician_id" in data
+        and previous_assigned_technician_id != job.assigned_technician_id
+    ):
+        payload = _build_service_job_event_payload(job)
+
+        payload["assignment"] = {
+            "previous_technician_id": (
+                str(previous_assigned_technician_id)
+                if previous_assigned_technician_id
+                else None
+            ),
+            "new_technician_id": (
+                str(job.assigned_technician_id)
+                if job.assigned_technician_id
+                else None
+            ),
+        }
+
+        publish_automation_event(
+            business_id=business.id,
+            event_type="service_job.assignment_changed",
+            payload=payload,
+            aggregate_type="service_job",
+            aggregate_id=job.id,
+        )
+
     db.session.commit()
 
     return job
@@ -1216,6 +1284,21 @@ def change_job_status(
     )
 
     db.session.add(history)
+
+    payload = _build_service_job_event_payload(job)
+
+    payload["status_change"] = {
+        "old_status": old_status,
+        "new_status": new_status,
+    }
+
+    publish_automation_event(
+        business_id=job.business_id,
+        event_type="service_job.status_changed",
+        payload=payload,
+        aggregate_type="service_job",
+        aggregate_id=job.id,
+    )
 
 
 # --------------------------------------------------

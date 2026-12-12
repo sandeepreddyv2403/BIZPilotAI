@@ -1,0 +1,409 @@
+.jp-page{color:#20304a;display:flex;flex-direction:column;gap:20px;padding-bottom:28px}.jp-hero{background:linear-gradient(115deg,#edf4ff,#f8fbff);border:1px solid #dce8fb;border-radius:20px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between}.jp-hero span{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#5276b5}.jp-hero h2{font-size:27px;margin:8px 0;color:#1c2e4b}.jp-hero p,.jp-toolbar p,.jp-panel p{margin:0;color:#7b8aa2;font-size:13px}.jp-hero-mark{width:62px;height:62px;border-radius:18px;background:#fff;color:#3867f0;display:grid;place-items:center;font-size:29px;font-weight:800;box-shadow:0 8px 25px #315a9817}.jp-toolbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}.jp-toolbar h3,.jp-panel h3{font-size:17px;margin:0 0 5px;color:#253653}.jp-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.jp-filters button{border:1px solid #dce4f0;background:white;border-radius:9px;padding:8px 12px;color:#52627c;cursor:pointer}.jp-filters button.active{background:#3867f0;color:white;border-color:#3867f0}.jp-filters label{font-size:11px;color:#7b8aa2;display:flex;align-items:center;gap:5px}.jp-filters input{border:1px solid #dce4f0;border-radius:8px;padding:7px;color:#30415e}.jp-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.jp-metric,.jp-panel{background:#fff;border:1px solid #e5ebf3;border-radius:15px;padding:18px;box-shadow:0 4px 16px #263c5a08}.jp-metric span{display:block;color:#7b8aa2;font-size:12px;font-weight:650}.jp-metric strong{display:block;margin:12px 0 6px;font-size:25px;color:#203653}.jp-metric small,.jp-table td small{display:block;color:#8a97aa;font-size:11px;margin-top:4px}.jp-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.jp-cost{margin-top:20px}.jp-cost>div:first-child{display:flex;justify-content:space-between;font-size:13px;color:#65748c;margin-bottom:8px}.jp-cost strong{color:#253653}.jp-track{height:8px;background:#edf1f7;border-radius:99px;overflow:hidden}.jp-track i{display:block;height:100%;background:#5b83ed;border-radius:99px}.jp-status{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #edf1f6;color:#64748b;font-size:13px}.jp-status strong{color:#24966c;font-size:18px}.jp-status.loss strong{color:#d15b67}.jp-table-panel{padding:0;overflow:hidden}.jp-table-heading{padding:18px 20px}.jp-table-wrap{overflow:auto}.jp-table{width:100%;border-collapse:collapse;white-space:nowrap}.jp-table th,.jp-table td{padding:12px 14px;border-top:1px solid #edf1f6;text-align:left;font-size:12px}.jp-table th{background:#f8faff;color:#75849b;font-weight:700}.jp-table td{color:#42536d}.jp-table td strong{color:#253653}.jp-pill{background:#eef3ff;color:#5574b7;border-radius:99px;padding:5px 8px;text-transform:capitalize}.jp-positive{color:#21936a!important;font-weight:750}.jp-negative{color:#d05260!important;font-weight:750}.jp-note{background:#f8fafc;border:1px solid #e7edf5;border-radius:12px;padding:13px 16px;color:#7b8aa2;font-size:12px;line-height:1.6}.jp-loading,.jp-empty{padding:28px;text-align:center;color:#7b8aa2}.jp-error{background:#fff2f2;border:1px solid #f4d0d0;border-radius:10px;padding:12px;color:#b74d58}.jp-error button{margin-left:12px}@media(max-width:1000px){.jp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.jp-grid{grid-template-columns:1fr}.jp-hero{padding:20px}.jp-hero h2{font-size:23px}}
+
+.jp-page {
+    color: #20304a;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 28px;
+    min-width: 0;
+}
+
+/* Hero */
+.jp-hero {
+    background: linear-gradient(115deg, #edf4ff, #f8fbff);
+    border: 1px solid #dce8fb;
+    border-radius: 20px;
+    padding: 26px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.jp-hero span {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+    color: #5276b5;
+}
+
+.jp-hero h2 {
+    font-size: 27px;
+    margin: 8px 0;
+    color: #1c2e4b;
+}
+
+.jp-hero p,
+.jp-toolbar p,
+.jp-panel p {
+    margin: 0;
+    color: #7b8aa2;
+    font-size: 13px;
+}
+
+.jp-hero-mark {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: #fff;
+    color: #3867f0;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px #315a9817;
+}
+
+/* Toolbar */
+.jp-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.jp-toolbar h3,
+.jp-panel h3 {
+    font-size: 17px;
+    margin: 0 0 5px;
+    color: #253653;
+}
+
+.jp-filters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.jp-filters button {
+    border: 1px solid #dce4f0;
+    background: white;
+    border-radius: 9px;
+    padding: 8px 12px;
+    color: #52627c;
+    cursor: pointer;
+}
+
+.jp-filters button.active {
+    background: #3867f0;
+    color: white;
+    border-color: #3867f0;
+}
+
+.jp-filters label {
+    font-size: 11px;
+    color: #7b8aa2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.jp-filters input {
+    border: 1px solid #dce4f0;
+    border-radius: 8px;
+    padding: 7px;
+    color: #30415e;
+}
+
+/* Metric cards */
+.jp-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.jp-metric,
+.jp-panel {
+    background: #fff;
+    border: 1px solid #e5ebf3;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 4px 16px #263c5a08;
+    min-width: 0;
+}
+
+.jp-metric span {
+    display: block;
+    color: #7b8aa2;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.jp-metric strong {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 25px;
+    color: #203653;
+}
+
+.jp-metric small,
+.jp-table td small {
+    display: block;
+    color: #8a97aa;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Cost and performance panels */
+.jp-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+    min-width: 0;
+}
+
+.jp-cost {
+    margin-top: 20px;
+}
+
+.jp-cost > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #65748c;
+    margin-bottom: 8px;
+}
+
+.jp-cost strong {
+    color: #253653;
+}
+
+.jp-track {
+    height: 8px;
+    background: #edf1f7;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.jp-track i {
+    display: block;
+    height: 100%;
+    background: #5b83ed;
+    border-radius: 99px;
+}
+
+.jp-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1f6;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.jp-status strong {
+    color: #24966c;
+    font-size: 18px;
+}
+
+.jp-status.loss strong {
+    color: #d15b67;
+}
+
+/* Job profitability table */
+.jp-table-panel {
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
+    width: 100%;
+}
+
+.jp-table-heading {
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.jp-table-heading h3 {
+    margin: 0 0 6px;
+}
+
+.jp-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 540px;
+    scrollbar-width: thin;
+    scrollbar-color: #c5cfdf #f4f6fa;
+}
+
+.jp-table-wrap::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+.jp-table-wrap::-webkit-scrollbar-track {
+    background: #f4f6fa;
+}
+
+.jp-table-wrap::-webkit-scrollbar-thumb {
+    background: #c5cfdf;
+    border-radius: 10px;
+}
+
+.jp-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    white-space: nowrap;
+}
+
+.jp-table th,
+.jp-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf1f6;
+    text-align: left;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.jp-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f7f9fd;
+    color: #71819a;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+.jp-table td {
+    color: #42536d;
+    background: #fff;
+}
+
+.jp-table tbody tr:hover td {
+    background: #f8faff;
+}
+
+.jp-table th:first-child,
+.jp-table td:first-child {
+    min-width: 205px;
+}
+
+.jp-table th:nth-child(2),
+.jp-table td:nth-child(2) {
+    min-width: 135px;
+}
+
+.jp-table th:nth-child(3),
+.jp-table td:nth-child(3) {
+    min-width: 145px;
+}
+
+.jp-table th:nth-child(n+4):nth-child(-n+8),
+.jp-table td:nth-child(n+4):nth-child(-n+8) {
+    min-width: 105px;
+}
+
+.jp-table th:last-child,
+.jp-table td:last-child {
+    min-width: 175px;
+}
+
+.jp-table td strong {
+    display: block;
+    color: #253653;
+    font-weight: 750;
+}
+
+.jp-table td small {
+    white-space: normal;
+    line-height: 1.4;
+    max-width: 190px;
+}
+
+.jp-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #eef3ff;
+    color: #5574b7;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 650;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.jp-positive {
+    color: #21936a !important;
+    font-weight: 750;
+}
+
+.jp-negative {
+    color: #d05260 !important;
+    font-weight: 750;
+}
+
+.jp-note {
+    background: #f8fafc;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #7b8aa2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.jp-loading,
+.jp-empty {
+    padding: 28px;
+    text-align: center;
+    color: #7b8aa2;
+}
+
+.jp-error {
+    background: #fff2f2;
+    border: 1px solid #f4d0d0;
+    border-radius: 10px;
+    padding: 12px;
+    color: #b74d58;
+}
+
+.jp-error button {
+    margin-left: 12px;
+}
+
+/* Responsive layout */
+@media (max-width: 1100px) {
+    .jp-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .jp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jp-toolbar {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .jp-hero {
+        padding: 20px;
+    }
+
+    .jp-hero h2 {
+        font-size: 23px;
+    }
+
+    .jp-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .jp-table-heading {
+        padding: 16px;
+    }
+
+    .jp-filters {
+        width: 100%;
+    }
+}

@@ -3,6 +3,7 @@ import copy
 ALLOWED_TRIGGERS = {
     "service_job.created",
     "service_job.status_changed",
+    "service_job.assignment_changed",
     "schedule.job_deadline_check",
     "schedule.appointment_reminder",
     "payment.overdue",

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
+import "./theme/assistant-launcher.css";
 import AuthPage from "./pages/AuthPage";
 import CustomersPage from "./pages/CustomersPage";
 import ServiceJobsPage from "./pages/ServiceJobsPage";
@@ -10,6 +10,13 @@ import TechnicianActivationPage from "./pages/TechnicianActivationPage";
 import TechnicianDashboardPage from "./pages/TechnicianDashboardPage";
 import TechnicianExpenseApprovalsPage from "./pages/TechnicianExpenseApprovalsPage";
 import InventoryPage from "./pages/InventoryPage";
+import CustomerCommunicationsPage from "./pages/CustomerCommunicationsPage";
+import CustomerAnalyticsPage from "./pages/CustomerAnalyticsPage";
+import BusinessAnalyticsDashboard from "./pages/BusinessAnalyticsDashboard";
+import BusinessAssistantPage from "./pages/BusinessAssistantPage";
+import NotificationBell from "./components/NotificationBell";
+import NotificationCenterPage from "./pages/NotificationCenterPage";
+import NotificationSettingsPage from "./pages/NotificationSettingsPage";
 import {
     getCurrentUser,
     logoutUser
@@ -22,29 +29,35 @@ const API_URL = "http://127.0.0.1:5001/api/v1";
 const navigation = [
     { id: "dashboard", label: "Dashboard", icon: "▦" },
     { id: "customers", label: "Customers", icon: "♙" },
+    { id: "customerAnalytics", label: "Customer Analytics", icon: "▥" },
     { id: "bookings", label: "Bookings", icon: "▣" },
     { id: "jobs", label: "Service Jobs", icon: "⚙" },
     { id: "onsite", label: "On-site Visits", icon: "⌖" },
     { id: "technicians", label: "Technicians", icon: "♧" },
     { id: "expenseApprovals", label: "Expense Approvals", icon: "₹" },
     { id: "payments", label: "Payments", icon: "₹" },
-    { id: "assistant", label: "AI Assistant", icon: "✧" },
+    // { id: "assistant", label: "AI Assistant", icon: "✧" },
     { id: "settings", label: "Settings", icon: "⚙" },
+    { id: "notificationSettings", label: "Notification Settings", icon: "♧" },
     { id: "inventory", label: "Inventory", icon: "▤" },
+    { id: "communications", label: "Customer Communications", icon: "✉" },
 ];
 
 const pageTitles = {
     dashboard: "Dashboard",
     customers: "Customers",
+    customerAnalytics: "Customer Analytics",
     bookings: "Bookings",
     jobs: "Service Jobs",
     onsite: "On-site Visits",
     technicians: "Technicians",
     expenseApprovals: "Expense Approvals",
     payments: "Payments",
-    assistant: "AI Assistant",
+    // assistant: "AI Assistant",
     settings: "Settings",
+    notificationSettings: "Notification Settings",
     inventory: "Inventory Management",
+    communications: "Customer Communications",   notifications: "Notification Center",
 };
 
 // Keep activation separate from the authenticated application.
@@ -61,7 +74,10 @@ function AuthenticatedApp() {
     const [backendStatus, setBackendStatus] = useState("Checking...");
     const [profile, setProfile] = useState(null);
     const [activePage, setActivePage] = useState("dashboard");
+    const [notificationJobId, setNotificationJobId] = useState(null);
+    const [notificationInventoryTab, setNotificationInventoryTab] = useState(null);
     const [checkingSession, setCheckingSession] = useState(true);
+    const [isAssistantOpen, setIsAssistantOpen] = useState(false);
 
     useEffect(() => {
         checkSession();
@@ -126,6 +142,46 @@ function AuthenticatedApp() {
         );
     }
 
+    const handleNotificationSelect = (notification) => {
+        const metadata = typeof notification.metadata === "string"
+            ? (() => { try { return JSON.parse(notification.metadata); } catch { return {}; } })()
+            : (notification.metadata || {});
+        const category = String(notification.category || metadata.category || "").toLowerCase();
+        const type = String(notification.type || metadata.event_type || metadata.type || "").toLowerCase();
+        const entityType = String(notification.entity_type || metadata.entity_type || "").toLowerCase();
+        const entityId = notification.entity_id || metadata.entity_id || metadata.service_job_id || metadata.job_id || metadata.expense_id || metadata.stock_request_id || null;
+        const haystack = `${category} ${type} ${entityType} ${notification.title || ""} ${notification.message || ""}`.toLowerCase();
+
+        if (entityType.includes("job") || haystack.includes("service job") || haystack.includes("job assigned") || haystack.includes("job status")) {
+            setNotificationJobId(entityId);
+            setActivePage("jobs");
+            return;
+        }
+        if (haystack.includes("expense") || entityType.includes("expense")) {
+            setActivePage("expenseApprovals");
+            return;
+        }
+        if (haystack.includes("stock request") || haystack.includes("stock_request") || entityType.includes("stock_request")) {
+            setNotificationInventoryTab("stockrequests");
+            setActivePage("inventory");
+            return;
+        }
+        if (haystack.includes("inventory") || haystack.includes("low stock") || haystack.includes("out of stock") || haystack.includes("stock")) {
+            setNotificationInventoryTab(haystack.includes("low stock") || haystack.includes("out of stock") ? "alerts" : "items");
+            setActivePage("inventory");
+            return;
+        }
+        if (haystack.includes("customer") || entityType.includes("customer")) {
+            setActivePage("customers");
+            return;
+        }
+        if (haystack.includes("reminder")) {
+            window.alert("This reminder is available in the mobile workspace. The web reminders page is not connected yet.");
+            return;
+        }
+        window.alert("This notification does not have a linked web page yet.");
+    };
+
     const businessName =
         profile.business?.business_name || "Your Business";
 
@@ -165,11 +221,16 @@ function AuthenticatedApp() {
                         const isAvailable =
                             item.id === "dashboard" ||
                             item.id === "customers" ||
+                            item.id === "customerAnalytics" ||
                             item.id === "jobs" ||
                             item.id === "onsite" ||
                             item.id === "technicians" ||
                             item.id === "inventory" ||
-                            item.id === "expenseApprovals";
+                            item.id === "communications" ||
+                            item.id === "assistant" &&
+                            ["owner", "manager"].includes(profile.role) ||
+                            item.id === "expenseApprovals" ||
+                            item.id === "notificationSettings";
 
                         return (
                             <button
@@ -244,6 +305,8 @@ function AuthenticatedApp() {
 
                     <div className="header-right">
 
+                        <NotificationBell onSelect={handleNotificationSelect} onViewAll={() => setActivePage("notifications")} />
+
                         <div className="business-chip">
                             <span className="business-avatar">
                                 {businessName.charAt(0).toUpperCase()}
@@ -277,12 +340,25 @@ function AuthenticatedApp() {
 
                 <div className="page-content">
 
+                    {activePage === "notificationSettings" && (
+                        <NotificationSettingsPage />
+                    )}
+
+                    {activePage === "notifications" && (
+                        <NotificationCenterPage
+                            onBack={() => setActivePage("dashboard")}
+                            onSelect={handleNotificationSelect}
+                        />
+                    )}
+
+                    {activePage === "customerAnalytics" && <CustomerAnalyticsPage />}
+
                     {activePage === "customers" && (
                         <CustomersPage />
                     )}
 
                     {activePage === "jobs" && (
-                        <ServiceJobsPage />
+                        <ServiceJobsPage initialJobId={notificationJobId} />
                     )}
 
                     {activePage === "onsite" && (
@@ -296,10 +372,30 @@ function AuthenticatedApp() {
                         <TechnicianExpenseApprovalsPage />
                     )}
                     {activePage === "inventory" && (
-                        <InventoryPage />
+                        <InventoryPage initialTab={notificationInventoryTab} />
                     )}
+                    {activePage === "communications" && (
+                        <CustomerCommunicationsPage />
+                    )}
+{/* 
+                    {activePage === "assistant" && (
+                        <BusinessAssistantPage
+                            businessName={businessName}
+                            userName={userName}
+                        />
+                    )} */}
 
                     {activePage === "dashboard" && (
+                        <BusinessAnalyticsDashboard
+                            backendStatus={backendStatus}
+                            role={profile.role}
+                            businessName={businessName}
+                            onCustomers={() => setActivePage("customers")}
+                        />
+                    )}
+
+                    {/* Previous static dashboard retained for reference; not rendered. */}
+                    {false && activePage === "dashboard" && (
                         <>
                             <section className="dashboard-welcome">
 
@@ -429,8 +525,53 @@ function AuthenticatedApp() {
 
                 </div>
 
+
             </main>
 
+            {/* Floating BizPilot AI launcher */}
+            <button
+                type="button"
+                className={`ai-launcher ${isAssistantOpen ? "is-open" : ""}`}
+                onClick={() => setIsAssistantOpen(true)}
+                aria-label="Open BizPilot AI Assistant"
+                title="Ask BizPilot AI"
+            >
+                <span className="ai-launcher-icon">✧</span>
+                <span className="ai-launcher-label">Ask BizPilot</span>
+                <span className="ai-launcher-pulse" />
+            </button>
+
+            {/* Animated AI workspace */}
+            <div
+                className={`ai-overlay ${
+                    isAssistantOpen ? "ai-overlay-visible" : ""
+                }`}
+                aria-hidden={!isAssistantOpen}
+                onMouseDown={(event) => {
+                    if (event.target === event.currentTarget) {
+                        setIsAssistantOpen(false);
+                    }
+                }}
+            >
+                <section className="ai-modal">
+                    <button
+                        type="button"
+                        className="ai-modal-close"
+                        onClick={() => setIsAssistantOpen(false)}
+                        aria-label="Close AI Assistant"
+                        title="Close assistant"
+                    >
+                        ×
+                    </button>
+
+                    <BusinessAssistantPage
+                        businessName={businessName}
+                        userName={userName}
+                    />
+                </section>
+            </div>
+
         </div>
+
     );
 }

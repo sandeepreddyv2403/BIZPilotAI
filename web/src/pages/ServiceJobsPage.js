@@ -112,7 +112,7 @@ function PriorityBadge({ priority }) {
     );
 }
 
-export default function ServiceJobsPage() {
+export default function ServiceJobsPage({ initialJobId = null }) {
     const [jobs, setJobs] = useState([]);
     const [pagination, setPagination] = useState({
         page: 1,
@@ -347,6 +347,12 @@ setPagination((previous) => {
             setError(err.message || "Unable to load job details");
         }
     }
+
+    useEffect(() => {
+        if (initialJobId) {
+            openJob(initialJobId);
+        }
+    }, [initialJobId]);
 
     async function changeStatus(job, newStatus) {
         if (!newStatus || newStatus === job.status) return;

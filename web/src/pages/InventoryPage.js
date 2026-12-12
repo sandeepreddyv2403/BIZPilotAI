@@ -65,8 +65,12 @@ function quantity(value) {
   });
 }
 
-export default function InventoryPage() {
-  const [activeTab, setActiveTab] = useState("items");
+export default function InventoryPage({ initialTab = null }) {
+  const [activeTab, setActiveTab] = useState(initialTab || "items");
+
+  useEffect(() => {
+    if (initialTab) setActiveTab(initialTab);
+  }, [initialTab]);
 
   const [dashboard, setDashboard] = useState({});
   const [items, setItems] = useState([]);

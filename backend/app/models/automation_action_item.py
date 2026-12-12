@@ -21,6 +21,7 @@ class AutomationActionItem(db.Model):
     metadata_json = db.Column(db.JSON, nullable=False, default=dict)
     due_at = db.Column(db.DateTime(timezone=True), nullable=True)
     is_read = db.Column(db.Boolean, nullable=False, default=False)
+    push_sent_at = db.Column(db.DateTime(timezone=True), nullable=True)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
 
     __table_args__ = (

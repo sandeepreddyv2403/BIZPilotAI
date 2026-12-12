@@ -11,7 +11,9 @@ from app.services.auth_service import create_token_pair
 from app.utils.security import (
     normalize_email, normalize_phone, hash_password, validate_password
 )
-
+from app.services.customer_communication_templates import (
+    ensure_default_customer_templates,
+)
 
 OTP_TTL_MINUTES = 10
 OTP_RESEND_SECONDS = 60
@@ -181,6 +183,12 @@ def verify_owner_registration_otp(email, otp):
     )
     db.session.add(membership)
     db.session.flush()
+
+    ensure_default_customer_templates(
+        business_id=business.id,
+        created_by=user.id,
+    )
+
     tokens = create_token_pair(user, business, membership)
     db.session.delete(row)
     db.session.commit()

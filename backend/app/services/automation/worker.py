@@ -10,7 +10,9 @@ from app.models.automation import (
 )
 from app.models.automation_action_item import AutomationActionItem
 from app.models.business_member import BusinessMember
-
+from app.services.customer_communication_service import (
+    queue_messages_for_event,
+)
 MAX_RETRIES = 5
 
 
@@ -124,12 +126,125 @@ def _execute_action(action, workflow, execution, payload):
     raise ValueError("Unsupported action type")
 
 
+
+def _create_system_notifications(event, payload):
+    """Create idempotent in-app alerts using the existing action-item storage.
+
+    A single archived system workflow provides the required workflow/execution
+    foreign keys; it is deliberately excluded from normal workflow execution.
+    """
+    event_type = event.event_type
+    job = payload.get("job") or {}
+    expense = payload.get("expense") or {}
+    item = payload.get("item") or {}
+    reminder = payload.get("reminder") or {}
+
+    rules = {
+        "service_job.created": ("business", "New service job", lambda: f"Job {job.get('job_number') or ''} has been created."),
+        "service_job.status_changed": ("business", "Service job updated", lambda: f"Job {job.get('job_number') or ''} status changed to {job.get('status') or 'updated'}."),
+        "service_job.assignment_changed": ("business", "Job assignment updated", lambda: f"Job {job.get('job_number') or ''} assignment has changed."),
+        "technician_expense.submitted": ("business", "Technician expense submitted", lambda: f"{expense.get('technician_name') or 'A technician'} submitted an expense of {expense.get('total_cost') or ''} for job {expense.get('job_number') or ''}."),
+        "technician_expense.approved": ("technician", "Expense approved", lambda: f"Your expense for job {expense.get('job_number') or ''} was approved."),
+        "technician_expense.rejected": ("technician", "Expense rejected", lambda: f"Your expense for job {expense.get('job_number') or ''} was rejected. {expense.get('review_notes') or ''}"),
+        "inventory.low_stock": ("business", "Low stock alert", lambda: f"{item.get('part_name') or 'An inventory item'} is low on stock. Available: {item.get('quantity_on_hand', '0')} {item.get('unit') or ''}."),
+        "service_reminder.due": ("business", "Customer service reminder due", lambda: f"Reminder due: {reminder.get('title') or 'Service reminder'} for {reminder.get('customer_name') or 'a customer'}."),
+    }
+    rule = rules.get(event_type)
+    if not rule:
+        return 0
+
+    recipient_kind, title, message_factory = rule
+    if recipient_kind == "technician":
+        recipient_id = expense.get("technician_user_id")
+        recipient_ids = [recipient_id] if recipient_id else []
+    else:
+        members = BusinessMember.query.filter_by(
+            business_id=event.business_id, is_active=True
+        ).filter(BusinessMember.role.in_(["owner", "manager"])).all()
+        recipient_ids = list(dict.fromkeys(row.user_id for row in members))
+
+    if not recipient_ids:
+        return 0
+
+    # One hidden, archived workflow per business satisfies existing FK constraints.
+    system_workflow = AutomationWorkflow.query.filter_by(
+        business_id=event.business_id, name="BizPilot System Notifications",
+        is_archived=True,
+    ).first()
+    if system_workflow is None:
+        owner = BusinessMember.query.filter_by(
+            business_id=event.business_id, role="owner", is_active=True
+        ).first()
+        creator_id = owner.user_id if owner else recipient_ids[0]
+        system_workflow = AutomationWorkflow(
+            business_id=event.business_id, name="BizPilot System Notifications",
+            description="Internal notification record owner; not a user-configurable workflow.",
+            source_type="custom", trigger_type="system.notification",
+            workflow_definition={"conditions": {"operator": "AND", "rules": []}, "actions": []},
+            status="paused", is_archived=True, created_by=creator_id,
+        )
+        db.session.add(system_workflow)
+        db.session.flush()
+
+    execution = AutomationExecution.query.filter_by(
+        workflow_id=system_workflow.id, event_id=event.id
+    ).first()
+    if execution is not None:
+        return 0
+
+    now = datetime.now(timezone.utc)
+    execution = AutomationExecution(
+        business_id=event.business_id, workflow_id=system_workflow.id,
+        event_id=event.id, status="success", attempt_count=1,
+        started_at=now, completed_at=now,
+    )
+    db.session.add(execution)
+    db.session.flush()
+
+    message = str(message_factory())[:2000]
+    category = event_type.split(".", 1)[0]
+    for user_id in recipient_ids:
+        db.session.add(AutomationActionItem(
+            business_id=event.business_id, workflow_id=system_workflow.id,
+            execution_id=execution.id, action_type="notification",
+            recipient_user_id=user_id, title=title[:180], message=message,
+            metadata_json={
+                "category": category, "event_type": event_type,
+                "event_id": str(event.id), "event_payload": payload,
+            },
+        ))
+    return len(recipient_ids)
+
+
 def _process_event(event):
     workflows = AutomationWorkflow.query.filter_by(
         business_id=event.business_id, trigger_type=event.event_type,
         status="active", is_archived=False,
     ).all()
     payload = event.event_payload or {}
+    _create_system_notifications(event, payload)
+    customer_events = {
+        "service_job.created",
+        "service_job.status_changed",
+        "service_job.assignment_changed",
+    }
+
+    if event.event_type in customer_events:
+        job_data = payload.get("job") or {}
+        customer_data = payload.get("customer") or {}
+
+        customer_id = customer_data.get("id")
+        job_id = job_data.get("id")
+
+        if customer_id:
+            queue_messages_for_event(
+                business_id=event.business_id,
+                event_type=event.event_type,
+                customer_id=customer_id,
+                service_job_id=job_id,
+                source_event_id=event.id,
+                event_payload=payload,
+            )
     for workflow in workflows:
         # Unique (workflow_id, event_id) is also enforced in PostgreSQL.
         execution = AutomationExecution(

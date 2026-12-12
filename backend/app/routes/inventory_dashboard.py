@@ -84,3 +84,25 @@ def low_stock_alerts():
             "Unable to retrieve inventory alerts",
             500
         )
+
+
+@inventory_dashboard_bp.route("/analytics", methods=["GET"])
+@business_required(allowed_roles=["owner", "manager"])
+def inventory_analytics():
+    """Read-only inventory movement and purchase analytics."""
+    from app.services.inventory_analytics_service import get_inventory_analytics
+    from flask import request
+
+    try:
+        result = get_inventory_analytics(
+            g.current_business.id,
+            request.args.get("start_date"),
+            request.args.get("end_date"),
+        )
+        return jsonify({"success": True, "data": result}), 200
+    except ValueError as exc:
+        return error_response(str(exc), 400)
+    except Exception:
+        db.session.rollback()
+        inventory_dashboard_bp.logger.exception("Inventory analytics loading failed")
+        return error_response("Unable to load inventory analytics", 500)

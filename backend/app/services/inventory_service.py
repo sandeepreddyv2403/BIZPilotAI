@@ -12,6 +12,7 @@ from app.models import (
     StockRequest,
 )
 from sqlalchemy import func
+from app.services.automation.event_publisher import publish_automation_event
 CENT = Decimal("0.01")
 
 
@@ -33,6 +34,22 @@ def amount(value, field, allow_zero=True):
         raise ValueError(f"{field} is too large")
 
     return result
+
+
+
+def _publish_low_stock_if_crossed(business, item, before, after, user):
+    """Publish only when stock crosses from above minimum to at/below minimum."""
+    minimum = item.minimum_stock_level or Decimal("0.00")
+    if before is not None and before > minimum and after <= minimum:
+        publish_automation_event(
+            business_id=business.id, event_type="inventory.low_stock",
+            aggregate_type="inventory_item", aggregate_id=item.id,
+            payload={"item": {
+                "id": str(item.id), "sku": item.sku, "part_name": item.part_name,
+                "quantity_on_hand": str(after), "minimum_stock_level": str(minimum),
+                "unit": item.unit, "performed_by": str(user.id),
+            }},
+        )
 
 
 def serialize_category(row):
@@ -332,6 +349,9 @@ def create_item(business, user, data):
     db.session.add(row)
     db.session.flush()
 
+    if minimum_stock > 0 and initial_quantity <= minimum_stock:
+        _publish_low_stock_if_crossed(business, row, minimum_stock + Decimal("0.01"), initial_quantity, user)
+
     if initial_quantity > 0:
         db.session.add(
             InventoryTransaction(
@@ -445,6 +465,7 @@ def adjust_stock(business, item_id, user, data):
 
     item.quantity_on_hand = after
     db.session.add(transaction)
+    _publish_low_stock_if_crossed(business, item, before, after, user)
     db.session.commit()
 
     return {
